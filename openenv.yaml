@@ -1,0 +1,29 @@
+spec_version: 1
+name: traffic_signal
+description: Smart traffic signal control with emergency handling and adaptive timing
+
+type: space
+runtime: fastapi
+app: server.app:app
+port: 8000
+
+entrypoint: server.traffic_signal_environment:TrafficSignalEnvironment
+
+tasks:
+  - id: easy
+    description: Basic traffic, no emergency
+    reset_params:
+      task_level: easy
+    grader: server.graders:easy_grader
+
+  - id: medium
+    description: Moderate traffic with one emergency
+    reset_params:
+      task_level: medium
+    grader: server.graders:medium_grader
+
+  - id: hard
+    description: Heavy traffic with multiple emergencies
+    reset_params:
+      task_level: hard
+    grader: server.graders:hard_grader
